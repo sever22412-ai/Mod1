@@ -1,0 +1,19 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q realism-mod-stage1.zip
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x realism-mod/gradlew
+      - run: cd realism-mod && ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realism-mod-jar
+          path: realism-mod/build/libs/*.jar
